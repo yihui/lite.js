@@ -53,7 +53,7 @@
   const
     book = $$('h1').length > 1,  // several <h1>: a book, whose chapters start on new pages
     // never broken across pages (CSS break-inside: avoid also works)
-    atomic = 'h1,h2,h3,h4,h5,h6,hr,img,svg,video,canvas,iframe,object,embed,math,mjx-container,.katex-display,figure,.figure,.pagesjs-float,.pagesjs-wide,.caption,details',
+    atomic = 'h1,h2,h3,h4,h5,h6,hr,img,svg,video,canvas,iframe,object,embed,math,mjx-container,.katex-display,pre:has(svg),figure,.figure,.pagesjs-float,.pagesjs-wide,.caption,details',
     fr_cls = 'pagesjs-fragmented', fr_1 = 'fragment-first', fr_2 = 'fragment-last',
     // px that content may hang over the page bottom (the page has more padding there;
     // browsers round sizes differently)

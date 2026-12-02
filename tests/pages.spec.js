@@ -598,6 +598,15 @@ test('KaTeX display math is never broken, even if big', async ({page}) => {
   expect(await page.locator('.katex-display .pagesjs-run, .katex-display.pagesjs-fragmented').count()).toBe(0);
 });
 
+// a diagram rendered into <pre> (e.g., Pele) is not code: it is never broken
+test('a pre with an svg (diagram) is not broken', async ({page}) => {
+  const rows = Array.from({length: 200}, (_, i) => `<text x="0" y="${i * 10 + 10}">row ${i}</text>`).join('');
+  const pre = `<pre class="pele"><svg width="300" height="2000">${rows}</svg><div class="pele-zoom">zoom</div></pre>`;
+  await paginate(page, fixture('pre-svg', `<main>${para(8)}${pre}${para(2)}</main>`));
+  expect(await page.locator('pre.pele').count()).toBe(1);
+  expect(await page.locator('pre.pagesjs-fragmented').count()).toBe(0);
+});
+
 test('run blocks are unwrapped on all pages', async ({page}) => {
   await paginate(page, fixture('runs-unwrapped', `<main>${list(15, 2)}</main>`));
   expect(await page.locator('.pagesjs-page').count()).toBeGreaterThan(1);
