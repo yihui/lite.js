@@ -587,6 +587,23 @@ test('the hidden MathML of KaTeX does not stick out', async ({page}) => {
   await expect(warn).toHaveCount(1);
 });
 
+// KaTeX display math (e.g., a big aligned environment) is laid out with tables and blocks
+// inside; breaking it, or wrapping its parts in run blocks, garbles it
+test('KaTeX display math is never broken, even if big', async ({page}) => {
+  const rows = Array.from({length: 40}, (_, i) =>
+    `<span style="display: block">${'<span>x</span>'.repeat(10)}${i}</span>`).join('');
+  const math = `<span class="katex-display" style="display: block"><span class="katex" style="display: block"><span class="katex-html" style="display: block">y ${rows}</span></span></span>`;
+  await paginate(page, fixture('katex-display', `<main>${para(4)}<p>${math}</p>${para(4)}</main>`));
+  expect(await page.locator('.katex-display').count()).toBe(1);
+  expect(await page.locator('.katex-display .pagesjs-run, .katex-display.pagesjs-fragmented').count()).toBe(0);
+});
+
+test('run blocks are unwrapped on all pages', async ({page}) => {
+  await paginate(page, fixture('runs-unwrapped', `<main>${list(15, 2)}</main>`));
+  expect(await page.locator('.pagesjs-page').count()).toBeGreaterThan(1);
+  expect(await page.locator('.pagesjs-run').count()).toBe(0);
+});
+
 test('no button for problems if there are none', async ({page}) => {
   await page.goto(fixture('clean', `<main>${para(3)}</main>`) + '?paged=1');
   await page.waitForFunction(() => document.body.classList.contains('pagesjs') && !document.body.classList.contains('pagesjs-filling'));
