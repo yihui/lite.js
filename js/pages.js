@@ -53,7 +53,7 @@
   const
     book = $$('h1').length > 1,  // several <h1>: a book, whose chapters start on new pages
     // never broken across pages (CSS break-inside: avoid also works)
-    atomic = 'h1,h2,h3,h4,h5,h6,hr,img,svg,video,canvas,iframe,object,embed,math,mjx-container,figure,.figure,.pagesjs-float,.pagesjs-wide,.caption,details',
+    atomic = 'h1,h2,h3,h4,h5,h6,hr,img,svg,video,canvas,iframe,object,embed,math,mjx-container,.katex-display,figure,.figure,.pagesjs-float,.pagesjs-wide,.caption,details',
     fr_cls = 'pagesjs-fragmented', fr_1 = 'fragment-first', fr_2 = 'fragment-last',
     // px that content may hang over the page bottom (the page has more padding there;
     // browsers round sizes differently)
@@ -355,7 +355,8 @@
   }
 
   function isBigBlock(el) {
-    return !isFloat(el) && !['TABLE', 'PRE'].includes(el.tagName) && el.getElementsByTagName('*').length > 300;
+    return !isFloat(el) && !['TABLE', 'PRE'].includes(el.tagName) && !el.matches(atomic) &&
+      el.getElementsByTagName('*').length > 300;
   }
   function blank(el) { return !firstEl(el) && !el.textContent.trim(); }
   // is there anything before ('previous') or after ('next') el on the page?
@@ -993,8 +994,8 @@
       removeBlank(el.parentNode); removeBlank(el);
     }
     finish(box);  // finish the last box
-    // unwrap the blocks made for runs of inline nodes
-    $$('.pagesjs-run').forEach(el => el.replaceWith(...el.childNodes));
+    // unwrap the blocks made for runs of inline nodes (on all pages, not only the one in the DOM)
+    boxes.forEach(b => $$('.pagesjs-run', b).forEach(el => el.replaceWith(...el.childNodes)));
   }
   // Run the rest of the pagination. Unless sync, do it in slices of 0.5s, so the browser can
   // paint the progress in between.
