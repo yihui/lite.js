@@ -349,6 +349,33 @@ test('page markers inside chapters start pages without clipping content', async 
   }
 });
 
+test('a populated final page does not leave an automatic blank page', async ({page}) => {
+  for (const tail of ['', '<div class="chapter-after"></div>', '<div id="empty" style="height: 0"></div>']) {
+    const body = `<main><article class="chapter"><h1>Chapter</h1><p>Text.</p>
+<div class="pagesjs-page backcover"><p>Back cover.</p></div>${tail}</article></main>`;
+    const r = await paginate(page, fixture('final-page-' + tail.length, body));
+    expect(r.pages.map(p => p.text)).toEqual(['ChapterText.', 'Backcover.']);
+    expect(r.pages.map(p => p.text).join('')).toBe(r.before);
+    expect(await page.evaluate(() => {
+      const pages = [...document.querySelectorAll('body > .pagesjs-page')];
+      return pages.at(-1).classList.contains('backcover') &&
+        !!pages.at(-1).querySelector('[data-page-url]');
+    })).toBe(true);
+  }
+});
+
+test('content and intentional blank pages after a populated page are preserved', async ({page}) => {
+  const first = '<p>Text.</p><div class="pagesjs-page"><p>Cover.</p></div>';
+  for (const [tail, texts] of [
+    ['<p>After.</p>', ['Text.', 'Cover.', 'After.']],
+    ['<div style="height: 50px"></div>', ['Text.', 'Cover.', '']],
+    ['<div class="pagesjs-page"></div>', ['Text.', 'Cover.', '']]
+  ]) {
+    const r = await paginate(page, fixture('after-page-' + tail.length, `<main>${first}${tail}</main>`));
+    expect(r.pages.map(p => p.text)).toEqual(texts);
+  }
+});
+
 // A float (captioned figure, or an element with the class "pagesjs-float") that does not fit waits
 // for the next page, where it comes first, and the text after it fills the page.
 test('floats wait for the next page and the text fills the gap', async ({page}) => {

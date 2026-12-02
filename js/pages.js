@@ -86,6 +86,7 @@
     H_min, H_line,  // the height of a single-line paragraph (with margins) and of a line
     used,  // the content height of the page when it was last measured (overflows())
     whole,  // the float that takes the page being filled (takePage())
+    afterPage,  // the most recent automatic page after a populated explicit page
     main_title,  // the title of the document
     probed,  // the content on the probe page (probe())
     pending,  // the rest of the pagination, waiting for the probe
@@ -257,7 +258,7 @@
       nextPage(el, () => nChild(el) > 3 && (
         // (its content goes into the box; TODO: fragment it if it's too long)
         box_body.append(...kids(el).slice(3)),
-        nextPage()
+        nextPage(), afterPage = box
       ));
     } else {
       if (book && box.innerText !== '' && hasH1(el) && !has(el, 'pagesjs-joined')) flush(), nextPage();
@@ -993,7 +994,10 @@
       // clean up the container and self if empty
       removeBlank(el.parentNode); removeBlank(el);
     }
-    finish(box);  // finish the last box
+    // Discard the automatic page after a populated explicit page if it has no height.
+    if (box === afterPage && !rect(box_body).height) {
+      box.remove(); boxes.pop();
+    } else finish(box);
     // unwrap the blocks made for runs of inline nodes (on all pages, not only the one in the DOM)
     boxes.forEach(b => $$('.pagesjs-run', b).forEach(el => el.replaceWith(...el.childNodes)));
   }
