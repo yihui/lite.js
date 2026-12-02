@@ -364,16 +364,18 @@ test('a populated final page does not leave an automatic blank page', async ({pa
   }
 });
 
-test('content and intentional blank pages after a populated page are preserved', async ({page}) => {
+test('content after a populated page is preserved', async ({page}) => {
   const first = '<p>Text.</p><div class="pagesjs-page"><p>Cover.</p></div>';
   for (const [tail, texts] of [
     ['<p>After.</p>', ['Text.', 'Cover.', 'After.']],
-    ['<div style="height: 50px"></div>', ['Text.', 'Cover.', '']],
-    ['<div class="pagesjs-page"></div>', ['Text.', 'Cover.', '']]
+    ['<div style="height: 50px"></div>', ['Text.', 'Cover.', '']]
   ]) {
     const r = await paginate(page, fixture('after-page-' + tail.length, `<main>${first}${tail}</main>`));
-    expect(r.pages.map(p => p.text)).toEqual(texts);
+    expect(r.pages.map(p => p.text), tail).toEqual(texts);
   }
+  await paginate(page, fixture('intentional-blank', `<main>${first}<div id="blank" class="pagesjs-page"></div></main>`));
+  expect(await page.evaluate(() =>
+    [...document.querySelectorAll('body > .pagesjs-page')].at(-1)?.id)).toBe('blank');
 });
 
 // A float (captioned figure, or an element with the class "pagesjs-float") that does not fit waits
