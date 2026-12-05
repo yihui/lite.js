@@ -1,0 +1,33 @@
+/* True-black theme for litedown. data-theme on <html>: auto (default, follows OS),
+   light, black, "pure black" (code chunks black too). Light values = litedown defaults. */
+:root { color-scheme: light dark; --invert-filter: none; /* turn off litedown's invert dark mode */
+  --accent: light-dark(steelblue, #79b8ff); --muted-bg: light-dark(#f8f8f8, #0b0b0b);
+  --border-color: light-dark(#eee, #262626); --rule-color: light-dark(#666, #555); }
+:root[data-theme="light"] { color-scheme: light; }
+:root:is([data-theme="black"], [data-theme="pure black"]) { color-scheme: dark; }
+:root[data-theme="pure black"] { --muted-bg: #000;
+  pre > code { border: 1px solid var(--border-color); &:is(.warning, .error) { background: #000; } } }
+@media print { :root { color-scheme: light !important; } .theme-toggle { display: none; } }
+
+body { background: light-dark(#fff, #000); color: light-dark(#000, #e6e6e6); }
+blockquote { color: light-dark(#666, #a0a0a0); }
+hr, .footnotes::before, table:is(:not([class]), .pagesjs-plain) thead th { border-color: light-dark(#ddd, #333); }
+pre > code.message { border-color: light-dark(#9eeaf9, #0b4f5c); }
+pre > code.warning { background: light-dark(#fff3cd, #2b2200); border-color: light-dark(#fff3cd, #4d3d00); }
+pre > code.error { background: light-dark(#f8d7da, #2c0b0e); border-color: light-dark(#f8d7da, #5c1a20); }
+
+/* Prism highlighting (light values = Prism default theme) */
+html :is(code, pre)[class*="language-"] { color: light-dark(#000, #e6e6e6); text-shadow: 0 1px light-dark(#fff, transparent); }
+html pre[class*="language-"] { background: light-dark(#f5f2f0, #000); }
+html .token:is(.comment, .prolog, .doctype, .cdata) { color: light-dark(slategray, #8b949e); }
+html .token:is(.property, .tag, .boolean, .number, .constant, .symbol, .deleted) { color: light-dark(#905, #79c0ff); }
+html .token:is(.selector, .attr-name, .string, .char, .builtin, .inserted) { color: light-dark(#690, #a5d6ff); }
+html .token:is(.operator, .entity, .url), html :is(.language-css, .style) .token.string {
+  color: light-dark(#9a6e3a, #e6e6e6); background: light-dark(hsla(0, 0%, 100%, .5), transparent); }
+html .token:is(.atrule, .attr-value, .keyword) { color: light-dark(#07a, #ff7b72); }
+html .token:is(.function, .class-name) { color: light-dark(#dd4a68, #d2a8ff); }
+html .token:is(.regex, .important, .variable) { color: light-dark(#e90, #ffa657); }
+
+.theme-toggle { position: fixed; top: .5em; right: .5em; font: inherit; font-size: .8em; padding: .2em .7em;
+  color: inherit; background: var(--muted-bg); border: 1px solid var(--border-color); border-radius: 1em;
+  cursor: pointer; opacity: .6; &:hover { opacity: 1; } }

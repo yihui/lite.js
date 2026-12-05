@@ -205,3 +205,8 @@ Automatically build a table of contents (TOC) from all section headings.
 
 Add a class `active` to the TOC item (`<a>`) corresponding to the section
 heading that is currently being scrolled into view.
+
+## true-black.js
+
+Add a button for switching night modes: 'auto', 'light', 'black',
+'pure black'.
