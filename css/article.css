@@ -22,7 +22,7 @@ article:not(.pagesjs *), .frontmatter, .fullwidth, .embed-left, .embed-right {
 .bg-number {
   padding: 1px 5px;
   border-radius: 5px;
-  background: lightslategray;
+  background: var(--accent,  lightslategray);
   color: #fff;
 }
 div:has(> table) { overflow-x: auto; }

@@ -18,11 +18,6 @@
   --article-bg: transparent;
   --side-width: 16rem;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --pk-bg: #deddd8;
-  }
-}
 
 body {
   max-width: 1140px;

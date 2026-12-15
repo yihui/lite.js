@@ -23,7 +23,7 @@ pre {
   white-space: pre-wrap; word-break: break-word;
   code { display: block; padding: 1em; overflow-x: auto; }
 }
-:not(pre, th) > code, code[class], div > .caption { background: var(--muted-bg); }
+:not(pre, th, .toc-text) > code, code[class], div > .caption { background: var(--muted-bg); }
 pre > code:is(:not([class]), .language-plain, .language-none, .plain), .box, .figure, .table { background: inherit; border: 1px solid var(--border-color); }
 pre > code {
   &.message { border-color: #9eeaf9; }
@@ -101,7 +101,7 @@ iframe { border: none; width: 100%; min-height: 25em; }
 }
 @media (prefers-color-scheme: dark) {
   :is(html, img, video, iframe) {
-    &:not(.no-invert, .no-invert *), .no-invert:not(&) { filter: var(--invert-filter, invert(1)); }
+    &:not(.no-invert, .no-invert *), .no-invert:not(&) { filter: var(--invert-filter, invert(1) hue-rotate(180deg) contrast(.9)); }
   }
   body { background: #ededed; }
 }
