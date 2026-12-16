@@ -22,7 +22,7 @@ article:not(.pagesjs *), .frontmatter, .fullwidth, .embed-left, .embed-right {
 .bg-number {
   padding: 1px 5px;
   border-radius: 5px;
-  background: lightslategray;
+  background: var(--accent,  lightslategray);
   color: #fff;
 }
 div:has(> table) { overflow-x: auto; }
@@ -164,7 +164,7 @@ div:has(> table) { overflow-x: auto; }
   body:not(.pagesjs) {
     padding: initial;
     article { padding: 0 .5em; }
-    :not(pre) > code { word-break: break-word; }
+    :not(pre) > code:not(:only-child) { word-break: break-word; }
     .quote-left, .quote-right {
       width: inherit;
       float: inherit;
