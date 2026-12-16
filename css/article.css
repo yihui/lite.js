@@ -1,13 +1,13 @@
 :root, .pagesjs {
   --side-width: 12.5rem;
   --side-gap: 2em;
-  --article-bg: #fff;
+  --article-bg: var(--page-bg, #fff);
 }
 @media (min-width: 93.75em) { :root { --side-width: 18.75rem; } }
 body {
   --side-margin: calc(0px - var(--side-width) - var(--side-gap));
 }
-body, blockquote, .side { background: #fafafa; }
+:root, blockquote, .side { background: #fafafa; }
 code a:not(:hover) { text-decoration: none; }
 /* a card: an article, except in pages.js pages */
 article:not(.pagesjs *), .frontmatter, .fullwidth, .embed-left, .embed-right {

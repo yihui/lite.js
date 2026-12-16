@@ -1,6 +1,6 @@
-// litedown color scheme toggle: auto (follows OS) -> dark -> pure black -> light
+// litedown color scheme toggle: auto (follows OS) -> dark -> black -> light
 (d => {
-  const key = 'litedown-theme', modes = ['auto', 'dark', 'pure black', 'light'];
+  const key = 'litedown-theme', modes = ['auto', 'dark', 'black', 'light'];
   let i = 0;
   try {
     i = Math.max(0, modes.indexOf(localStorage.getItem(key)));

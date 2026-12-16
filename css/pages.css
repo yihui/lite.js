@@ -275,7 +275,7 @@
   .pagesjs {
     background: #f7f7f7;
     .pagesjs-page {
-      background: white;
+      background: var(--page-bg, white);
     }
     .page-multiple {
       overflow-y: auto;
