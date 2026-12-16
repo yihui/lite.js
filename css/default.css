@@ -107,7 +107,7 @@ iframe { border: none; width: 100%; min-height: 25em; }
   opacity: 0.6;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
+  :root:where(:not([data-theme])) {
      --invert-filter: var(--dark-invert-filter);
      color: var(--dark-text);
      --border-color: var(--dark-border);
