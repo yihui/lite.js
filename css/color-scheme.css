@@ -1,0 +1,17 @@
+/* Optional manual theme switch for litedown. */
+:root[data-theme="light"] { --invert-filter: none; --revert-filter: none; }
+:root[data-theme="dark"] {
+   --invert-filter: var(--dark-invert-filter);
+   --revert-filter: var(--dark-revert-filter);
+}
+:root[data-theme="pure black"] {
+   --invert-filter: invert(1) hue-rotate(180deg);
+   --revert-filter: hue-rotate(180deg) invert(1);
+   body { background: #fff; color: #000; }
+}
+
+.theme-toggle:not(.site-tools *, .pagesjs-tools *) {
+  position: fixed; top: .5em; right: .5em; padding: .2em .5em; text-decoration: none;
+  background: var(--muted-bg); border: 1px solid; border-radius: .3em;
+  &:hover { opacity: 1; }
+}

@@ -37,7 +37,9 @@
   }
   function range() { return d.createRange(); }
   function on(type, fn) { addEventListener(type, fn); }
-  function fire(type) { dispatchEvent(new Event(type)); }
+  function fire(type, detail) {
+    dispatchEvent(detail === undefined ? new Event(type) : new CustomEvent(type, {detail}));
+  }
   // Lazy images/iframes off screen are not loaded yet, so they would be blank (or have the
   // wrong size) when paginated or printed. Make them eager; the promise waits for the images.
   function loadLazy() {
@@ -868,6 +870,7 @@
     print.className = 'pagesjs-tool-print';
     tools.append(print);
     d.body.append(tools);
+    fire('pagesjs:tools', {tools});
     on('keydown', e => e.key === 'Escape' && closeAll());
     on('click', e => tools.contains(e.target) || closeAll());
   }
@@ -1098,11 +1101,12 @@
     !e.target.closest?.('input, textarea, select, [contenteditable]') && togglePaged());
   function addToggle() {
     if (finished || has(d.body, 'pagesjs') || noToggle()) return;
-    // a page can reserve a place for the button with <span class="pagesjs-toggle"></span>;
+    // a page can reserve a place for the button with <span class="site-tools"></span>;
     // otherwise it floats at the top left
-    const slot = $('.pagesjs-toggle'), tools = slot || make('div', 'pagesjs-tools');
+    const slot = $('.site-tools'), tools = slot || make('div', 'pagesjs-tools');
     tools.append(pagedButton());
     slot || d.body.append(tools);
+    fire('pagesjs:tools', {tools});
   }
   if (!SP.get('paged')) d.readyState === 'loading' ? d.addEventListener('DOMContentLoaded', addToggle) : addToggle();
 })(document);

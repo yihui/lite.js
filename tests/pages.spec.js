@@ -718,9 +718,9 @@ test('the key p toggles the pagination, except in form fields or with a modifier
 });
 
 test('the print button goes in a reserved place', async ({page}) => {
-  const url = fixture('slot', `<nav><span class="pagesjs-toggle"></span></nav><main>${para(20)}</main>`);
+  const url = fixture('slot', `<nav><span class="site-tools"></span></nav><main>${para(20)}</main>`);
   await page.goto(url);
-  await expect(page.locator('nav .pagesjs-toggle > .pagesjs-print')).toBeVisible();
+  await expect(page.locator('nav .site-tools > .pagesjs-print')).toBeVisible();
   expect(await page.locator('.pagesjs-print').evaluate(el => el.tagName)).toBe('A');  // (a link, styled like the site's)
   await expect(page.locator('.pagesjs-tools')).toHaveCount(0);  // (no floating bar)
   await page.locator('.pagesjs-print').click();

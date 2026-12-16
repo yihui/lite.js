@@ -23,23 +23,25 @@ h1, h2, h3 {
       margin-bottom: -1px;
     }
   }
-  /* icons (e.g., GitHub) and the print button of pages.js (<span class="pagesjs-toggle">,
-     which pushes the icons after it to the right): same size, 1.5em on hover */
-  img, svg { width: 1.1em; height: 1.1em; vertical-align: middle; transition: transform .15s; }
-  a:hover :is(img, svg) { transform: scale(1.36); }
-  a:hover img { filter: invert(1); }
-  /* square boxes around the icons (1.1em + padding), centered in the row */
-  a:has(> :is(img, svg)) {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+  .site-tools {
+    display: flex;
     align-self: center;
-    width: 1.6em;
-    height: 1.6em;
-    padding: 0;
-    margin-right: 0;
+    align-items: center;
+    gap: .25em;
+    margin-left: auto;
+    & > a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.6em;
+      height: 1.6em;
+      padding: 0;
+      margin-right: 0;
+      transition: transform .15s;
+      &:hover { transform: scale(1.36); }
+      svg { width: 1.1em; height: 1.1em; vertical-align: middle; }
+    }
   }
-  .pagesjs-toggle { display: flex; align-self: center; margin-left: auto; }
   /* package version next to the name: center it in the flex row */
   .version { align-self: center; margin-right: .5em; }
 }
