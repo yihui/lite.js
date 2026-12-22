@@ -4,8 +4,9 @@
   color: var(--dark-text);
   --border-color: var(--dark-border);
   --page-bg: var(--dark-page-bg);
+  background: #121212;
 }
-:root[data-theme="black"] { --page-bg: #fff; }
+:root[data-theme="black"] { --page-bg: #fff; background: #000; }
 
 .theme-toggle:not(.site-tools *, .pagesjs-tools *) {
   position: fixed; top: .5em; right: .5em; padding: .2em .5em; text-decoration: none;

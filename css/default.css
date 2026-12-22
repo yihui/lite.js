@@ -9,13 +9,14 @@
   --dark-border: #ddd;
   --dark-page-bg: #ededed;
   --page-bg: #fff;
-  background: var(--page-bg);
+  background: #fff;
 }
 body {
   font-family: sans-serif;
   max-width: 50em;
   margin: auto;
   padding: 1em;
+  background: var(--page-bg);
   line-height: 1.5;
   print-color-adjust: exact;
   -webkit-print-color-adjust: exact;
@@ -112,10 +113,11 @@ iframe { border: none; width: 100%; min-height: 25em; }
      color: var(--dark-text);
      --border-color: var(--dark-border);
      --page-bg: var(--dark-page-bg);
+     background: #121212;
   }
 }
 @media screen {
-  html, img, video, iframe, .no-invert { filter: var(--invert-filter); }
+  body, img, video, iframe, .no-invert { filter: var(--invert-filter); }
 }
 @media print {
   body { max-width: 100%; }
