@@ -4,6 +4,7 @@
   color: var(--dark-text);
   --border-color: var(--dark-border);
   --page-bg: var(--dark-page-bg);
+  overscroll-behavior-y: none;
 }
 :root[data-theme="black"] { --page-bg: #fff; }
 

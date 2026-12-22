@@ -112,6 +112,8 @@ iframe { border: none; width: 100%; min-height: 25em; }
      color: var(--dark-text);
      --border-color: var(--dark-border);
      --page-bg: var(--dark-page-bg);
+     /* the area revealed by overscrolling shows the background without the filter */
+     overscroll-behavior-y: none;
   }
 }
 @media screen {
