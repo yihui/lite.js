@@ -25,9 +25,9 @@ test('TOC gets side-left by default, but keeps a side class that is already set'
 test('--invert-filter disables the dark mode filter', async ({page}) => {
   await page.emulateMedia({colorScheme: 'dark'});
   await open(page, '');
-  expect(await page.evaluate(() => getComputedStyle(document.documentElement).filter)).toContain('invert');
+  expect(await page.evaluate(() => getComputedStyle(document.body).filter)).toContain('invert');
   await open(page, '', ':root { --invert-filter: none; }');
-  expect(await page.evaluate(() => getComputedStyle(document.documentElement).filter)).toBe('none');
+  expect(await page.evaluate(() => getComputedStyle(document.body).filter)).toBe('none');
 });
 
 const article = async (page, body) => {
