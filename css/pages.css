@@ -5,6 +5,7 @@
   --paper-margin-right: 80px;
   --paper-margin-bottom: 40px;
   --paper-margin-left: 80px;
+  --paper-bg: var(--article-bg, var(--page-bg, white));
   --page-header-height: 40px;
   --page-header-bottom: 40px;
   --page-footer-height: 40px;
@@ -205,8 +206,7 @@
   gap: .5em;
   font: 14px sans-serif;
   & > a, .pagesjs-panel {
-    background: Canvas;
-    color: CanvasText;
+    background: var(--paper-bg);
     border: 1px solid;
     border-radius: .3em;
   }
@@ -275,7 +275,7 @@
   .pagesjs {
     background: #f7f7f7;
     .pagesjs-page {
-      background: var(--page-bg, white);
+      background: var(--paper-bg);
     }
     .page-multiple {
       overflow-y: auto;

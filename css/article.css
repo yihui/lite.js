@@ -1,13 +1,16 @@
+:root {
+  background: light-dark(#fafafa, #050505);
+}
 :root, .pagesjs {
   --side-width: 12.5rem;
   --side-gap: 2em;
-  --article-bg: var(--page-bg, #fff);
+  --article-bg: light-dark(#fff, #ededed);
 }
 @media (min-width: 93.75em) { :root { --side-width: 18.75rem; } }
 body {
   --side-margin: calc(0px - var(--side-width) - var(--side-gap));
 }
-body, blockquote, .side { background: #fafafa; }
+blockquote, .side { background: #fafafa; }
 code a:not(:hover) { text-decoration: none; }
 /* a card: an article, except in pages.js pages */
 article:not(.pagesjs *), .frontmatter, .fullwidth, .embed-left, .embed-right {
@@ -183,11 +186,5 @@ div:has(> table) { overflow-x: auto; }
       }
       &:not(.fullscroll) * { max-width: 100%; }
     }
-  }
-}
-
-@media print {
-  body {
-    background: none;
   }
 }
