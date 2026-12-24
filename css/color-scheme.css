@@ -1,5 +1,8 @@
 /* Optional manual theme switch for litedown. */
 @media screen {
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
   :root:is([data-theme="dark"], [data-theme="black"]) {
     color-scheme: dark;
     --invert-filter: invert(1) hue-rotate(180deg);

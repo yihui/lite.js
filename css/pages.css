@@ -273,7 +273,6 @@
 }
 @media only screen {
   .pagesjs {
-    background: #f7f7f7;
     .pagesjs-page {
       background: var(--paper-bg);
     }
